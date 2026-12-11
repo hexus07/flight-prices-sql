@@ -9,3 +9,7 @@ __pycache__/
 !README.md
 !data/README.md
 .DS_Store
+*.duckdb
+*.duckdb.wal
+logs/
+!flights_dbt/ci/sample.duckdb

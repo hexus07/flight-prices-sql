@@ -1,0 +1,19 @@
+version: 2
+
+seeds:
+  - name: airlines
+    description: >
+      Hand-made lookup: carrier type for every airline code in the data.
+      low_cost = low-cost carrier, full_service = network airline, leisure = holiday/charter airline.
+    config:
+      column_types:
+        airline_code: varchar
+        carrier_type: varchar
+    columns:
+      - name: airline_code
+        tests: [unique, not_null]
+      - name: carrier_type
+        tests:
+          - accepted_values:
+              arguments:
+                values: [low_cost, full_service, leisure]

@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: int_flights
+    description: One row per flight (itinerary + leg), duplicates from time changes removed.
+    columns:
+      - name: itinerary_id
+        tests: [unique, not_null]
+      - name: airline_code
+        description: Every airline must be classified in seeds/airlines.csv.
+        tests:
+          - relationships:
+              arguments:
+                to: ref('airlines')
+                field: airline_code
+      - name: departure_datetime
+        tests: [not_null]
+
+  - name: flights_clean
+    description: Every valid price joined with its flight. Same content as flights_clean.parquet.
+    columns:
+      - name: itinerary_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_flights')
+                field: itinerary_id
+      - name: price
+        tests: [not_null]
+
+  - name: int_daily_prices
+    description: Last price of each scrape day per flight, 0-90 days before departure, spikes flagged.
+    columns:
+      - name: days_left
+        tests:
+          - accepted_values:
+              arguments:
+                values: "{{ range(0, 91) | list }}"
+                quote: false
+      - name: is_spike
+        tests: [not_null]
