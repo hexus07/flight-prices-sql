@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: mart_price_by_days_left
+    description: Median price by days before departure, region pair and carrier type (dashboard page 1).
+    columns:
+      - name: days_left
+        tests: [not_null]
+      - name: carrier_type
+        tests: [not_null]
+
+  - name: mart_airline_price_drops
+    description: How often and how much each airline's prices drop after first seen (dashboard page 2).
+    columns:
+      - name: airline_code
+        tests: [unique, not_null]
+
+  - name: mart_route_prices
+    description: Typical price and late-booking premium per route (dashboard page 3).
+    columns:
+      - name: src
+        tests: [not_null]
+
+  - name: mart_scraper_coverage
+    description: Scrape volume per day, with gaps (dashboard page 4, data quality).
+    columns:
+      - name: day
+        tests: [unique, not_null]

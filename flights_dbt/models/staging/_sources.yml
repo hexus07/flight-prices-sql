@@ -1,0 +1,30 @@
+version: 2
+
+sources:
+  - name: scraper
+    description: Raw tables written by the Google Flights scraper (data/flights.db).
+    database: raw
+    schema: main
+    tables:
+      - name: itin
+        description: One row per scraped itinerary (id still contains the departure time).
+        columns:
+          - name: itinerary_id
+            tests: [unique, not_null]
+      - name: legs
+        description: Flight details for each itinerary.
+        columns:
+          - name: itinerary_id
+            tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('scraper', 'itin')
+                    field: itinerary_id
+      - name: prices
+        description: Every price the scraper saw (~20.5M rows).
+        columns:
+          - name: itinerary_id
+            tests: [not_null]
+          - name: price
+            tests: [not_null]

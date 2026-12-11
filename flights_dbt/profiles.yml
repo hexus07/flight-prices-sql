@@ -1,0 +1,20 @@
+flights_dbt:                    
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/flights_dbt.duckdb   
+      threads: 4
+      settings:
+        memory_limit: '4GB'
+      attach:
+        - path: ../data/flights.db       # сирі дані скрапера
+          alias: raw                     # у SQL звертатимемось як raw.prices
+          read_only: true                # dbt нічого не зіпсує в сирих даних
+    ci:
+      type: duckdb
+      path: ci/output.duckdb          # куди dbt пише таблиці під час CI
+      attach:
+        - path: ci/sample.duckdb      # маленька вибірка замість повної бази
+          alias: raw                  # те саме ім'я, тож моделі не змінюються
+          read_only: true

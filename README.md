@@ -141,3 +141,19 @@ Query: [07_best_vs_other.sql](queries/07_best_vs_other.sql)
 | 1 | -14.2 | -26.4 | 1,298,163 |
 
 Yes, Best flights are cheaper: the median Best flight is 26% below the route-day average, other flights 14% below. Both are negative because a few expensive flights pull the average up. So price matters a lot for Google's "Best", not only duration.
+
+## dbt pipeline
+
+In the main project I cleaned the scraper data in pandas, in a notebook. Here I moved that cleaning to dbt (with DuckDB), so it runs with one command and checks the data on every run.
+
+```
+flights.db (raw: itin, legs, prices)
+  → staging        fix ids, drop prices ≤ 0
+  → flights_clean  join flights and prices, remove duplicates
+  → daily prices   one price per day, flights seen on 5+ days, spikes flagged
+  → marts          tables for the dashboard
+```
+
+**Tests:** unique and not-null ids, every price has a flight, one price per flight per day, every airline is in `seeds/airlines.csv`. There's also a warning for days when the scraper didn't run (313 of 525).
+
+**CI:** on every push, GitHub Actions runs `dbt build` on a small sample of the data (the full database is 2.8 GB, too big for GitHub).
