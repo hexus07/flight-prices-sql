@@ -8,6 +8,8 @@ models:
         tests: [not_null]
       - name: carrier_type
         tests: [not_null]
+      - name: region_from
+        tests: [not_null]
 
   - name: mart_airline_price_drops
     description: How often and how much each airline's prices drop after first seen (dashboard page 2).
@@ -26,3 +28,6 @@ models:
     columns:
       - name: day
         tests: [unique, not_null]
+
+  - name: mart_overview
+    description: One row of headline numbers for the dashboard (scorecards).

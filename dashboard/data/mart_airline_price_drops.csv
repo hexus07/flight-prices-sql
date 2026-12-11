@@ -1,0 +1,55 @@
+airline_code,airline_name,carrier_type,n_flights,median_price,pct_flights_dropped,avg_drop_pct_when_dropped
+4Y,Discover Airlines,leisure,90,172.94,2.2,15.1
+DL,Delta,full_service,45573,211.67,39.0,22.3
+B6,JetBlue,low_cost,7036,178.12,61.3,24.4
+QS,Smartwings,leisure,4350,101.81,29.2,24.9
+HV,Transavia,low_cost,4881,126.5,59.3,20.8
+D8,Norwegian,low_cost,24740,76.33,47.2,20.4
+DY,Norwegian,low_cost,14309,80.8,51.5,21.0
+LS,Jet2,low_cost,2693,121.6,91.3,43.7
+AZ,ITA,full_service,3058,165.54,25.1,23.4
+LO,LOT,full_service,42743,175.22,33.5,22.5
+SN,Brussels Airlines,full_service,25876,152.74,35.7,23.2
+A3,Aegean,full_service,19920,162.44,58.8,29.5
+EW,Eurowings,low_cost,17784,119.99,53.4,27.5
+BY,TUI Airways,leisure,138,107.45,54.3,31.7
+IB,Iberia,full_service,49189,150.37,44.1,30.3
+W4,Wizz Air,low_cost,5314,73.33,74.4,27.2
+VL,Lufthansa City Airlines,full_service,11153,167.64,31.3,21.5
+TP,Tap Air Portugal,full_service,41512,153.34,46.7,27.6
+DE,Condor,leisure,7909,111.49,55.8,22.8
+Z0,Norse Atlantic UK,low_cost,866,291.1,71.7,21.2
+NK,Spirit,low_cost,5490,67.09,70.4,29.7
+RO,TAROM,full_service,6986,152.32,42.0,26.8
+N0,Norse Atlantic Airways,low_cost,988,308.22,77.4,21.5
+TN,Air Tahiti Nui,full_service,555,542.29,39.8,20.5
+SQ,Singapore Airlines,full_service,592,495.9,20.8,22.4
+AF,Air France,full_service,72213,207.86,47.5,25.5
+ET,Ethiopian,full_service,688,53.15,21.8,10.5
+VS,Virgin Atlantic,full_service,8239,724.99,43.6,28.4
+GQ,SKY express,full_service,6405,130.91,69.0,30.1
+LL,LEVEL,low_cost,515,465.92,39.6,24.3
+OE,FLYONE Romania,low_cost,96,63.92,57.3,29.7
+RK,Ryanair UK,low_cost,2753,42.99,78.3,31.6
+W6,Wizz Air,low_cost,13655,60.34,70.0,24.3
+AS,Alaska,full_service,4806,93.81,49.0,21.6
+KL,KLM,full_service,81571,188.23,37.6,19.4
+I2,Iberia Express,low_cost,3210,140.44,63.7,38.3
+A2,Animawings,full_service,813,99.97,39.0,25.7
+SK,Scandinavian Airlines,full_service,83501,133.33,48.1,26.8
+AY,Finnair,full_service,50335,136.8,43.8,19.8
+EN,Air Dolomiti,full_service,3995,154.59,43.2,21.8
+TO,Transavia,low_cost,248,92.0,63.3,19.2
+BT,Air Baltic,full_service,31254,116.85,43.1,24.1
+UA,United,full_service,42043,138.17,44.3,22.8
+EI,Aer Lingus,full_service,39434,91.34,55.5,23.8
+UX,Air Europa,full_service,16354,112.52,62.1,31.0
+U2,easyJet,low_cost,54871,74.08,59.2,21.6
+AA,American,full_service,49509,140.71,42.0,22.2
+LH,Lufthansa,full_service,133893,200.04,34.4,19.9
+VY,Vueling,low_cost,33505,80.99,66.3,27.0
+W9,Wizz Air,low_cost,1401,53.95,79.4,25.8
+WN,Southwest,low_cost,7551,97.9,57.9,24.2
+FR,Ryanair,low_cost,101782,53.99,76.8,33.0
+BA,British Airways,full_service,88330,166.12,40.3,26.8
+F9,Frontier,low_cost,12641,77.18,65.5,35.8

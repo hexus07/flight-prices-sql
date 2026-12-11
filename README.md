@@ -6,6 +6,8 @@ Here I look at the same data with SQL only. Some simpler questions about prices,
 
 Data: ~20M prices for ~2M flights on 1096 routes, between European regions (Baltics, Nordics, Britain, Iberia, Western/Eastern Europe) and US hubs ([Kaggle](https://www.kaggle.com/datasets/daniilchuhai/flights-test)). I used DuckDB because it reads the parquet file directly, no database setup.
 
+**Dashboard:** [Looker Studio](https://datastudio.google.com/reporting/18f6a6dc-f561-4672-a108-d6a6f08d527a), built on the dbt marts: when to buy, which airlines drop prices, last-minute premium by route, scraper coverage.
+
 ## Main things
 
 - buying in the last 2 weeks is about 2x more expensive than 2-3 months before
@@ -157,3 +159,5 @@ flights.db (raw: itin, legs, prices)
 **Tests:** unique and not-null ids, every price has a flight, one price per flight per day, every airline is in `seeds/airlines.csv`. There's also a warning for days when the scraper didn't run (313 of 525).
 
 **CI:** on every push, GitHub Actions runs `dbt build` on a small sample of the data (the full database is 2.8 GB, too big for GitHub).
+
+**Dashboard:** `dashboard/export_marts.py` writes the marts to CSV, which are loaded into [Looker Studio](https://datastudio.google.com/reporting/18f6a6dc-f561-4672-a108-d6a6f08d527a).

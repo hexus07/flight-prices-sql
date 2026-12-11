@@ -32,6 +32,7 @@ clean-targets:         # directories to be removed by `dbt clean`
 vars:
   min_days_per_flight: 5   # MIN_OBS_PER_ITIN in the notebook
   spike_ratio: 3           # flag_spikes(ratio=3.0)
+  min_prices_regular_day: 100000   # days_left with fewer prices were scraped only by chance
 
 models:
   flights_dbt:

@@ -1,0 +1,2 @@
+n_prices_scraped,n_flights_analysed,n_airlines,n_routes,median_price_60_89,median_price_0_13,late_booking_premium_pct,pct_dropped_low_cost,pct_dropped_full_service,scraper_gap_days
+20496381,1289356,54,1008,103.08,218.64,112.1,65.8,42.5,313
